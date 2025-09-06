@@ -1,0 +1,374 @@
+<!--
+--  Downloaded from : https://haxor.my.id/save/paymentsellstore.html
+--  Official Web : https://prinsh.com
+--  script-deface-generator.prinsh.com
+-->
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>PAYMENT ATTAYA STORE</title>
+<style>
+  :root{
+    --bg: #071226;
+    --panel-top: #000;
+    --panel-bottom: #151515;
+    --accent: #00e6a3;
+    --gold: #ffbf00;
+    --muted: rgba(255,255,255,0.65);
+  }
+  *{box-sizing:border-box;font-family:Inter,system-ui,Segoe UI,Roboto,Arial}
+  body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--bg),#081426);color:#fff;padding:32px;display:flex;flex-direction:column;align-items:center}
+  .container{width:100%;max-width:980px}
+
+  /* Title: typewriter + shimmer */
+  .title-wrap{text-align:center;margin-bottom:18px}
+  .typewriter{
+    display:inline-block;
+    font-size:22px;
+    font-weight:800;
+    letter-spacing:0.6px;
+    color:transparent;
+    background:linear-gradient(90deg,#fff 0%, var(--gold) 30%, #fff 60%);
+    -webkit-background-clip:text;background-clip:text;
+    background-size:200% auto;
+    animation:shimmer 2.8s linear infinite;
+  }
+  .sub{
+    margin-top:8px;color:var(--muted);font-size:14px;
+    opacity:0; white-space:nowrap; overflow:hidden; border-right:2px solid rgba(255,255,255,0.12); width:0;
+    animation: type 2.4s steps(40, end) 0.6s forwards, blink .8s step-end infinite;
+  }
+  @keyframes shimmer{to{background-position:200% center}}
+  @keyframes type{to{width:100%;opacity:1;border-right:2px solid transparent}}
+  @keyframes blink{50%{border-color:transparent}}
+
+  /* Grid 2x2 */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:14px}
+  .box{
+    background:linear-gradient(145deg,var(--panel-top),var(--panel-bottom));
+    border-radius:14px;padding:18px;cursor:pointer;
+    box-shadow:0 10px 30px rgba(0,0,0,0.6);
+    border:1px solid rgba(255,255,255,0.04);
+    transition:transform .18s ease,box-shadow .18s ease;
+    display:flex;flex-direction:column;justify-content:space-between;height:150px;
+  }
+  .box:hover{transform:translateY(-8px);box-shadow:0 22px 50px rgba(0,0,0,0.7)}
+  .box h3{margin:0;font-size:18px}
+  .box p{margin:6px 0 0;color:var(--muted)}
+  .actions{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+  .btn{
+    padding:8px 12px;border-radius:10px;border:none;cursor:pointer;font-weight:800;
+    background:linear-gradient(90deg,var(--accent),#7bd1ff);color:#042e28;box-shadow:0 8px 20px rgba(0,0,0,0.45)
+  }
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(255,255,255,0.04)}
+  .btn.qr{background:linear-gradient(90deg,#00d4ff,#0088ff);color:#002b2a}
+
+  /* Modal (centered) */
+  .modal{display:none;position:fixed;inset:0;background:rgba(2,6,23,0.72);align-items:center;justify-content:center;z-index:999}
+  .modal.show{display:flex}
+  .card{background:linear-gradient(180deg,#071012,#0b1116);padding:18px;border-radius:12px;width:92%;max-width:520px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 20px 50px rgba(0,0,0,0.7)}
+  .card h4{margin:0 0 8px}
+  label{display:block;font-size:13px;color:rgba(255,255,255,0.9);margin-top:10px}
+  input[type="text"], input[type="tel"], input[type="url"]{width:100%;padding:10px;margin-top:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#fff}
+  input[type="file"]{margin-top:10px;color:#fff}
+  .preview{margin-top:12px}
+  .preview img{max-width:200px;border-radius:8px;border:1px solid rgba(255,255,255,0.04)}
+
+  .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .muted{color:var(--muted);font-size:13px;margin-top:10px}
+
+  /* small screens */
+  @media(max-width:680px){
+    .grid{grid-template-columns:1fr;gap:12px}
+    .box{height:120px}
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header class="title-wrap">
+      <div class="typewriter">SELAMAT DATANG DI PAYMENT SELL STORE</div>
+      <div class="sub">SILAHKAN PILIH METODE PEMBAYARAN ANDA</div>
+    </header>
+
+    <!-- 2x2 grid -->
+    <main>
+      <section class="grid" aria-label="Pilihan Pembayaran">
+        <article class="box" data-method="DANA" data-number="081228262417" data-name="ATTAYA" onclick="openPayment(this)">
+          <div>
+            <h3>💸 DANA</h3>
+            <p style="font-weight:700;margin-top:8px">ATTAYA</p>
+          </div>
+          <div class="actions">
+            <button class="btn" onclick="openPayment(event.currentTarget.closest('.box'))">Click Nomor</button>
+            <button class="btn qr" onclick="openQR(event,'https://files.catbox.moe/hq7v2w.jpg')">Click QR</button>
+          </div>
+        </article>
+
+        <article class="box" data-method="GOPAY" data-number="081228262417" data-name="SELL STORE" onclick="openPayment(this)">
+          <div>
+            <h3>💳 GOPAY</h3>
+            <p>088221162549</p>
+            <p style="font-weight:700;margin-top:8px">SELL STORE</p>
+          </div>
+          <div class="actions">
+            <button class="btn" onclick="openPayment(event.currentTarget.closest('.box'))">Click Nomor</button>
+            <button class="btn qr" onclick="openQR(event,'https://files.catbox.moe/hq7v2w.jpg')">Click QR</button>
+          </div>
+        </article>
+
+        <article class="box" data-method="SEABANK" data-number="901871179153" data-name="marsellino" onclick="openPayment(this)">
+          <div>
+            <h3>🏦 OVO</h3>
+            <p>088221162549</p>
+            <p style="font-weight:700;margin-top:8px">marsellino</p>
+          </div>
+          <div class="actions">
+            <button class="btn" onclick="openPayment(event.currentTarget.closest('.box'))">Click Nomor</button>
+            <button class="btn qr" onclick="openQR(event,'https://files.catbox.moe/hq7v2w.jpg')">Click QR</button>
+          </div>
+        </article>
+
+        <article class="box" onclick="openQR(event,'https://files.catbox.moe/hq7v2w.jpg')">
+          <div>
+            <h3>📷 QR PAYMENT</h3>
+            <p>Scan jika akun belum premium</p>
+            <p style="font-weight:700;margin-top:8px">Gunakan QR & lampirkan bukti</p>
+          </div>
+          <div class="actions">
+            <button class="btn" onclick="openQR(event,'https://files.catbox.moe/hq7v2w.jpg')">Lihat QR</button>
+            <button class="btn ghost" onclick="openQR(event,'https://files.catbox.moe/hq7v2w.jpg')">Bukti Pembayaran</button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <p class="muted">Klik sebuah metode untuk mengisi form & mengirim bukti ke WhatsApp admin.</p>
+  </div>
+
+  <!-- Modal: Form (Nomor methods) -->
+  <div id="formModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="card" onclick="event.stopPropagation()">
+      <h4 id="modalTitle">Form Pembayaran</h4>
+      <div class="muted" id="modalSubtitle">Isi data & unggah bukti (foto)</div>
+
+      <label for="custName">Nama Lengkap</label>
+      <input id="custName" type="text" placeholder="Nama pengirim">
+
+      <label for="custPhone">Nomor HP / WhatsApp</label>
+      <input id="custPhone" type="tel" placeholder="0812xxxxxxx">
+
+      <label for="fileInput">Unggah Foto Bukti Transfer</label>
+      <input id="fileInput" type="file" accept="image/*">
+
+      <div class="preview" id="previewArea" style="display:none">
+        <div class="muted">Preview:</div>
+        <img id="previewImg" src="" alt="preview bukti">
+      </div>
+
+      <div class="row">
+        <button id="submitBtn" class="btn" onclick="submitPayment()">Kirim ke WhatsApp</button>
+        <button class="btn ghost" onclick="closeForm()">Batal</button>
+      </div>
+
+      <div id="status" class="muted"></div>
+    </div>
+  </div>
+
+  <!-- Modal: QR -->
+  <div id="qrModal" class="modal" onclick="closeQR()">
+    <div class="card" onclick="event.stopPropagation()">
+      <h4>QR Pembayaran</h4>
+      <div style="text-align:center;margin-top:8px">
+        <img id="qrImg" src="" alt="QR Code" style="max-width:320px;border-radius:8px">
+      </div>
+      <div style="margin-top:12px">
+        <div class="muted">Setelah membayar lewat QR, silakan kirim bukti pembayaran:</div>
+
+        <label for="qrName">Nama Lengkap</label>
+        <input id="qrName" type="text" placeholder="Nama pengirim">
+
+        <label for="qrPhone">Nomor HP / WhatsApp</label>
+        <input id="qrPhone" type="tel" placeholder="0812xxxxxxx">
+
+        <label for="qrFile">Unggah Foto Bukti Transfer</label>
+        <input id="qrFile" type="file" accept="image/*">
+
+        <div class="preview" id="qrPreviewArea" style="display:none">
+          <div class="muted">Preview:</div>
+          <img id="qrPreviewImg" src="" alt="preview bukti">
+        </div>
+
+        <div class="row">
+          <button id="qrSubmitBtn" class="btn" onclick="submitQRPayment()">Kirim Bukti ke WhatsApp</button>
+          <button class="btn ghost" onclick="closeQR()">Tutup</button>
+        </div>
+
+        <div id="qrStatus" class="muted"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const ADMIN_WA = '6288221162549'; // tujuan WA tanpa + (contoh)
+  let selected = {method:'', number:'', name:''};
+
+  /* Open payment modal for methods with number */
+  function openPayment(el){
+    // if event passed, get element; else element passed directly
+    const box = (typeof el === 'object' && el.nodeType) ? el : el;
+    if(!box) return;
+    selected.method = box.dataset.method || '';
+    selected.number = box.dataset.number || '';
+    selected.name = box.dataset.name || '';
+    document.getElementById('modalTitle').textContent = `Pembayaran: ${selected.method}`;
+    document.getElementById('modalSubtitle').textContent = `Tujuan: ${selected.number} — ${selected.name}`;
+    // reset form
+    document.getElementById('custName').value = '';
+    document.getElementById('custPhone').value = '';
+    document.getElementById('fileInput').value = '';
+    document.getElementById('previewArea').style.display = 'none';
+    document.getElementById('status').textContent = '';
+    document.getElementById('submitBtn').disabled = false;
+    document.getElementById('submitBtn').textContent = 'Kirim ke WhatsApp';
+    // show modal
+    const modal = document.getElementById('formModal');
+    modal.classList.add('show');
+    modal.setAttribute('aria-hidden','false');
+  }
+
+  function closeForm(){ const modal=document.getElementById('formModal'); modal.classList.remove('show'); modal.setAttribute('aria-hidden','true'); }
+
+  /* QR modal */
+  function openQR(e,imgUrl){
+    if(e) e.stopPropagation();
+    const modal = document.getElementById('qrModal');
+    document.getElementById('qrImg').src = imgUrl || '';
+    // reset fields
+    document.getElementById('qrName').value=''; document.getElementById('qrPhone').value=''; document.getElementById('qrFile').value='';
+    document.getElementById('qrPreviewArea').style.display='none'; document.getElementById('qrStatus').textContent='';
+    document.getElementById('qrSubmitBtn').disabled=false; document.getElementById('qrSubmitBtn').textContent='Kirim Bukti ke WhatsApp';
+    modal.classList.add('show');
+    modal.setAttribute('aria-hidden','false');
+  }
+  function closeQR(){ const modal=document.getElementById('qrModal'); modal.classList.remove('show'); modal.setAttribute('aria-hidden','true'); document.getElementById('qrImg').src=''; }
+
+  /* Preview logic for both forms */
+  const fileInput = document.getElementById('fileInput');
+  const previewArea = document.getElementById('previewArea');
+  const previewImg = document.getElementById('previewImg');
+  fileInput.addEventListener('change', ()=>{
+    const f = fileInput.files[0];
+    if(!f){ previewArea.style.display='none'; previewImg.src=''; return; }
+    previewImg.src = URL.createObjectURL(f); previewArea.style.display='block';
+  });
+
+  const qrFile = document.getElementById('qrFile');
+  const qrPreviewArea = document.getElementById('qrPreviewArea');
+  const qrPreviewImg = document.getElementById('qrPreviewImg');
+  qrFile.addEventListener('change', ()=>{
+    const f = qrFile.files[0];
+    if(!f){ qrPreviewArea.style.display='none'; qrPreviewImg.src=''; return; }
+    qrPreviewImg.src = URL.createObjectURL(f); qrPreviewArea.style.display='block';
+  });
+
+  /* Upload to catbox and send WA - for number methods */
+  async function submitPayment(){
+    const name = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const file = fileInput.files[0];
+    const status = document.getElementById('status');
+    const btn = document.getElementById('submitBtn');
+
+    if(!selected.method){ alert('Pilih metode pembayaran dulu.'); return; }
+    if(!name || !phone){ alert('Isi nama & nomor pengirim.'); return; }
+    if(!file){ alert('Unggah foto bukti transfer.'); return; }
+
+    btn.disabled = true; btn.textContent = 'Mengunggah...'; status.textContent = 'Mengunggah foto ke catbox.moe — tunggu sebentar.';
+
+    try{
+      const form = new FormData();
+      form.append('reqtype','fileupload');
+      form.append('fileToUpload', file);
+
+      const res = await fetch('https://catbox.moe/user/api.php', { method:'POST', body: form });
+      const text = await res.text();
+      if(!res.ok) throw new Error('Status: '+res.status);
+      const fileUrl = text.trim();
+      if(!fileUrl.startsWith('http')) throw new Error('Hasil upload tidak valid: '+fileUrl);
+
+      status.textContent = 'Berhasil unggah. Membuka WhatsApp...';
+      const lines = [
+        '*Bukti Pembayaran*',
+        `Metode: ${selected.method}`,
+        `Tujuan: ${selected.number} (${selected.name})`,
+        `Pengirim: ${name}`,
+        `No Pengirim: ${phone}`,
+        `Bukti: ${fileUrl}`
+      ];
+      const waUrl = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(lines.join('\\n'))}`;
+      window.open(waUrl,'_blank');
+
+      btn.textContent = 'Terkirim — Buka WhatsApp';
+      status.textContent = 'WhatsApp dibuka. Jika tidak, salin link bukti dari pesan di atas dan kirim manual.';
+    }catch(err){
+      console.error(err);
+      alert('Gagal unggah: '+err.message + '\\nSolusi: jalankan halaman ini dari hosting HTTPS (GitHub Pages/Netlify) jika muncul masalah CORS.');
+      status.textContent = 'Upload gagal: '+err.message;
+      btn.disabled = false; btn.textContent = 'Kirim ke WhatsApp';
+    }
+  }
+
+  /* Upload & send for QR modal */
+  async function submitQRPayment(){
+    const name = document.getElementById('qrName').value.trim();
+    const phone = document.getElementById('qrPhone').value.trim();
+    const file = qrFile.files[0];
+    const status = document.getElementById('qrStatus');
+    const btn = document.getElementById('qrSubmitBtn');
+
+    if(!name || !phone){ alert('Isi nama & nomor pengirim.'); return; }
+    if(!file){ alert('Unggah foto bukti transfer.'); return; }
+
+    btn.disabled = true; btn.textContent = 'Mengunggah...'; status.textContent = 'Mengunggah foto ke catbox.moe — tunggu sebentar.';
+
+    try{
+      const form = new FormData();
+      form.append('reqtype','fileupload');
+      form.append('fileToUpload', file);
+
+      const res = await fetch('https://catbox.moe/user/api.php', { method:'POST', body: form });
+      const text = await res.text();
+      if(!res.ok) throw new Error('Status: '+res.status);
+      const fileUrl = text.trim();
+      if(!fileUrl.startsWith('http')) throw new Error('Hasil upload tidak valid: '+fileUrl);
+
+      status.textContent = 'Berhasil unggah. Membuka WhatsApp...';
+      const lines = [
+        '*Bukti Pembayaran (QR)*',
+        `Pengirim: ${name}`,
+        `No Pengirim: ${phone}`,
+        `Bukti: ${fileUrl}`
+      ];
+      const waUrl = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(lines.join('\\n'))}`;
+      window.open(waUrl,'_blank');
+
+      btn.textContent = 'Terkirim — Buka WhatsApp';
+      status.textContent = 'WhatsApp dibuka. Jika tidak, salin link bukti dari pesan di atas dan kirim manual.';
+    }catch(err){
+      console.error(err);
+      alert('Gagal unggah: '+err.message + '\\nCoba host halaman di HTTPS jika bermasalah dengan CORS.');
+      status.textContent = 'Upload gagal: '+err.message;
+      btn.disabled = false; btn.textContent = 'Kirim Bukti ke WhatsApp';
+    }
+  }
+
+  /* close modals when clicking outside */
+  document.getElementById('formModal').addEventListener('click', closeForm);
+  document.getElementById('qrModal').addEventListener('click', closeQR);
+</script>
+</body>
+  </html>
+            
